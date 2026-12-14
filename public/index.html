@@ -260,4 +260,677 @@
       <div class="nav-item" onclick="nav('calendar', this)"><span class="nav-icon">📅</span>تقویم</div>
       <div class="nav-item" onclick="nav('settings', this)"><span class="nav-icon">⚙️</span>تنظیمات</div>
     </div>
-  </div>  <div cla
+  </div>  <div class="modal" id="modal-rps">
+    <div class="modal-content">
+      <div class="close-btn" onclick="closeModal('modal-rps')">✕</div>
+      <h3 style="color: var(--primary);">سنگ، کاغذ، قیچی</h3>
+      <div class="rps-options">
+        <div class="rps-btn" onclick="playRPS('rock', this)">✊</div>
+        <div class="rps-btn" onclick="playRPS('paper', this)">✋</div>
+        <div class="rps-btn" onclick="playRPS('scissors', this)">✌️</div>
+      </div>
+      <div id="rps-result" style="font-weight: bold; color: var(--secondary); min-height: 40px; margin-bottom: 10px;"></div>
+      <div class="chat-box" id="rps-chat" style="height: 120px; font-size: 12px;"></div>
+      <div class="flex" style="gap: 5px;">
+        <input type="file" id="rps-file" accept="image/*,video/*" style="display:none;" onchange="sendMedia('rps')">
+        <button class="btn outline" style="width: 40px; padding: 10px;" onclick="document.getElementById('rps-file').click()">📷</button>
+        <input type="text" id="rps-input" class="input" placeholder="پیام..." style="padding: 8px;" onkeypress="if(event.key === 'Enter') sendGameChat('rps')">
+        <button class="btn" style="width: 60px; padding: 10px;" onclick="sendGameChat('rps')">ارسال</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-ttt">
+    <div class="modal-content">
+      <div class="close-btn" onclick="closeModal('modal-ttt')">✕</div>
+      <h3 style="color: var(--primary);">بازی دوز</h3>
+      <div class="ttt-board" id="ttt-board"></div>
+      <div id="ttt-result" style="font-weight: bold; color: var(--secondary); min-height: 30px; margin-bottom: 10px;"></div>
+      <button class="btn outline mt-2" onclick="resetTTT()">شروع مجدد</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-td">
+    <div class="modal-content">
+      <div class="close-btn" onclick="closeModal('modal-td')">✕</div>
+      <h3 style="color: var(--primary); margin-bottom: 10px;">حقیقت یا جرات؟</h3>
+      <p id="td-turn" style="font-size: 12px; color: var(--secondary); margin-bottom: 10px;"></p>
+      <div id="td-text" style="font-size: 16px; line-height: 1.6; margin: 10px 0; min-height: 60px; display: flex; align-items: center; justify-content: center;">نوبت شماست، انتخاب کنید!</div>
+      <div id="td-actions" class="flex" style="gap: 10px; margin-bottom: 15px;">
+        <button class="btn" onclick="getTD('truth')">حقیقت</button>
+        <button class="btn outline" onclick="getTD('dare')" style="border-color: var(--secondary); color: var(--secondary);">جرات +۱۸</button>
+      </div>
+      <div id="td-verify" class="hidden">
+        <p style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">تایید طرف مقابل:</p>
+        <div class="flex" style="gap: 10px;">
+          <button class="btn" onclick="verifyTD()">تایید شد (+۵)</button>
+          <button class="btn danger" onclick="rejectTD()">رد شد (-۵)</button>
+        </div>
+      </div>
+      <div class="chat-box mt-4" id="td-chat" style="height: 120px; font-size: 12px;"></div>
+      <div class="flex" style="gap: 5px;">
+        <input type="file" id="td-file" accept="image/*,video/*" style="display:none;" onchange="sendMedia('td')">
+        <button class="btn outline" style="width: 40px; padding: 10px;" onclick="document.getElementById('td-file').click()">📷</button>
+        <input type="text" id="td-input" class="input" placeholder="پیام..." style="padding: 8px;" onkeypress="if(event.key === 'Enter') sendGameChat('td')">
+        <button class="btn" style="width: 60px; padding: 10px;" onclick="sendGameChat('td')">ارسال</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-challenge">
+    <div class="modal-content">
+      <div class="close-btn" onclick="closeModal('modal-challenge')">✕</div>
+      <h3 style="color: var(--primary); margin-bottom: 10px;">چالش‌های تصادفی</h3>
+      <p id="ch-turn" style="font-size: 12px; color: var(--secondary); margin-bottom: 10px;"></p>
+      <div id="challenge-box" style="font-size: 15px; line-height: 1.8; margin: 10px 0; min-height: 80px;">دکمه رو بزن!</div>
+      <button class="btn mb-2" id="ch-next-btn" onclick="randomChallenge()">چالش بعدی 🎲</button>
+      <div id="ch-verify" class="hidden mt-2">
+        <p style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">تایید طرف مقابل:</p>
+        <div class="flex" style="gap: 10px;">
+          <button class="btn" onclick="verifyCh()">تایید شد (+۵)</button>
+          <button class="btn danger" onclick="rejectCh()">رد شد (-۵)</button>
+        </div>
+      </div>
+      <div class="chat-box mt-4" id="challenge-chat" style="height: 120px; font-size: 12px;"></div>
+      <div class="flex" style="gap: 5px;">
+        <input type="file" id="challenge-file" accept="image/*,video/*" style="display:none;" onchange="sendMedia('challenge')">
+        <button class="btn outline" style="width: 40px; padding: 10px;" onclick="document.getElementById('challenge-file').click()">📷</button>
+        <input type="text" id="challenge-input" class="input" placeholder="پیام..." style="padding: 8px;" onkeypress="if(event.key === 'Enter') sendGameChat('challenge')">
+        <button class="btn" style="width: 60px; padding: 10px;" onclick="sendGameChat('challenge')">ارسال</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-snake">
+    <div class="modal-content">
+      <div class="close-btn" onclick="closeModal('modal-snake')">✕</div>
+      <h3 style="color: var(--secondary); margin-bottom: 10px;">مار و پله +۱۸</h3>
+      <p style="font-size: 12px; color: var(--muted);">با تاس انداختن جلو برو!</p>
+      <div class="snake-board" id="snake-board"></div>
+      <div class="flex mt-4">
+        <button class="btn" onclick="rollSnakeDice()" style="width: 60%;">تاس بریز 🎲</button>
+        <span id="snake-dice" style="font-size: 24px; font-weight: bold; color: var(--primary);">-</span>
+      </div>
+      <p id="snake-msg" class="mt-2" style="font-size: 13px; color: var(--secondary);">شروع بازی...</p>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-ludo">
+    <div class="modal-content">
+      <div class="close-btn" onclick="closeModal('modal-ludo')">✕</div>
+      <h3 style="color: var(--primary);">بازی منچ</h3>
+      <p style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">با تاس انداختن به خونه ۵۰ برس!</p>
+      <div id="ludo-track" style="font-size: 14px; margin: 15px 0; min-height: 50px; color: var(--secondary);">موقعیت تو: ۰ از ۵۰</div>
+      <button class="btn" onclick="rollLudoDice()">تاس بریز 🎲</button>
+      <div id="ludo-dice" style="font-size: 24px; font-weight: bold; color: var(--primary); margin-top: 10px;">-</div>
+    </div>
+  </div><script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script>
+  const SERVER_URL = 'https://hich-server.onrender.com';
+  let socket = null;
+  let mySocketId = null;
+
+  let data = JSON.parse(localStorage.getItem('hich_data')) || {
+    loggedIn: false, name: '', avatar: '', roomCode: '', startDate: null,
+    scores: { me: 0, them: 0 }, gifts: [], events: [], memories: [],
+    gameChats: { rps: [], td: [], challenge: [], online: [] },
+    isLocked: false, currentChallenge: null, currentTD: null, turn: 'me', tdType: null,
+    snakePos: 0, ludoPos: 0
+  };
+
+  let roomState = {
+    profiles: {}, scores: { me: 0, them: 0 }, gifts: [], events: [], memories: [],
+    chats: { rps: [], td: [], challenge: [], online: [] },
+    turn: 'me', isLocked: false, snakePos: 0, currentTD: null, currentChallenge: null, startDate: null
+  };
+
+  function saveData() { localStorage.setItem('hich_data', JSON.stringify(data)); }
+
+  function connectSocket(roomCode, profile) {
+    if (socket) socket.disconnect();
+    socket = io(SERVER_URL, { transports: ['websocket', 'polling'] });
+
+    socket.on('connect', () => {
+      mySocketId = socket.id;
+      socket.emit('join-room', { roomCode, profile });
+    });
+
+    socket.on('room-state', (state) => { roomState = state; syncFromServer(); });
+
+    socket.on('data-updated', (newData) => { Object.assign(roomState, newData); syncFromServer(); });
+
+    socket.on('new-message', ({ chatType, message }) => {
+      if (!roomState.chats) roomState.chats = {};
+      if (!roomState.chats[chatType]) roomState.chats[chatType] = [];
+      roomState.chats[chatType].push(message);
+      if (chatType === 'online') renderOnlineChat(); else renderChat(chatType);
+    });
+
+    socket.on('user-joined', ({ profile }) => {
+      alert(profile.name + ' به اتاق وصل شد!');
+      updatePartnerUI();
+    });
+  }
+
+  function pushUpdate(partial) {
+    Object.assign(roomState, partial);
+    if (socket && data.roomCode) socket.emit('update-data', { roomCode: data.roomCode, data: partial });
+  }
+
+  function syncFromServer() {
+    data.scores = roomState.scores || { me: 0, them: 0 };
+    data.gifts = roomState.gifts || [];
+    data.events = roomState.events || [];
+    data.memories = roomState.memories || [];
+    data.isLocked = roomState.isLocked || false;
+    data.turn = roomState.turn || 'me';
+    data.snakePos = roomState.snakePos || 0;
+    data.currentTD = roomState.currentTD || null;
+    data.currentChallenge = roomState.currentChallenge || null;
+    if (roomState.startDate) data.startDate = roomState.startDate;
+    saveData();
+    updateScoreUI(); calculateDays(); renderEvents(); renderMemories();
+    renderChat('rps'); renderChat('td'); renderChat('challenge'); renderOnlineChat();
+    resetSnakeBoard(); updateTurnUI(); updatePartnerUI();
+  }
+
+  function loadAvatar(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        data.avatar = evt.target.result;
+        document.getElementById('avatar-preview').innerHTML = `<img src="${data.avatar}" style="width:100%;height:100%;object-fit:cover;">`;
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  function createRoom() {
+    const name = document.getElementById('name-input').value.trim();
+    if (!name) return document.getElementById('login-error').innerText = 'اسمت رو بنویس';
+    data.name = name; data.roomCode = Math.floor(100000 + Math.random() * 900000).toString();
+    data.loggedIn = true; saveData(); showApp();
+    alert('کد اتاق تو: ' + data.roomCode + '\nاین کد رو به پارتنرت بده.');
+    connectSocket(data.roomCode, { name: data.name, avatar: data.avatar });
+  }
+
+  function showJoin() { document.getElementById('join-box').classList.remove('hidden'); }
+
+  function joinRoom() {
+    const name = document.getElementById('name-input').value.trim();
+    const code = document.getElementById('code-input').value.trim();
+    if (!name) return document.getElementById('login-error').innerText = 'اسمت رو بنویس';
+    if (code.length !== 6) return document.getElementById('login-error').innerText = 'کد باید ۶ رقم باشه';
+    data.name = name; data.roomCode = code; data.loggedIn = true;
+    saveData(); showApp();
+    connectSocket(data.roomCode, { name: data.name, avatar: data.avatar });
+  }
+
+  function showApp() {
+    document.getElementById('page-login').classList.remove('active');
+    document.getElementById('app-ui').style.display = 'block';
+    document.getElementById('page-home').classList.add('active');
+    document.getElementById('home-name-me').innerText = data.name;
+    document.getElementById('edit-name-input').value = data.name;
+    document.getElementById('setting-code').innerText = data.roomCode;
+    if (data.avatar) {
+      document.getElementById('home-avatar-me').src = data.avatar;
+      document.getElementById('home-avatar-me').style.display = 'block';
+      document.getElementById('edit-avatar-preview').src = data.avatar;
+    }
+    if (data.startDate) document.getElementById('start-date-input').value = data.startDate;
+    updateScoreUI(); calculateDays(); loadDailyChallenge(); renderEvents(); checkNotifications();
+    checkLockStatus(); renderMemories(); renderChat('rps'); renderChat('td'); renderChat('challenge');
+    renderOnlineChat(); resetSnakeBoard(); resetLudo(); resetTTT();
+  }
+
+  function updatePartnerUI() {
+    if (!roomState.profiles) return;
+    const otherId = Object.keys(roomState.profiles).find(id => id !== mySocketId);
+    if (otherId) {
+      const p = roomState.profiles[otherId];
+      document.getElementById('home-name-them').innerText = p.name || 'پارتنر';
+      if (p.avatar) {
+        document.getElementById('home-avatar-them').src = p.avatar;
+        document.getElementById('home-avatar-them').style.display = 'block';
+      }
+    }
+  }
+
+  function nav(pageId, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    el.classList.add('active');
+    if (pageId === 'home') { checkNotifications(); updatePartnerUI(); }
+    if (pageId === 'scores') updateScoreUI();
+    if (pageId === 'calendar') renderEvents();
+    if (pageId === 'memories') renderMemories();
+    if (pageId === 'online') renderOnlineChat();
+  }  // --- روزشمار و تنظیمات تاریخ ---
+  function saveStartDate() {
+    const date = document.getElementById('start-date-input').value;
+    if (!date) return alert('تاریخ رو انتخاب کن');
+    data.startDate = date; saveData();
+    pushUpdate({ startDate: date }); calculateDays();
+    alert('تاریخ شروع رابطه ذخیره شد.');
+  }
+
+  function calculateDays() {
+    const daysCountEl = document.getElementById('days-count');
+    if (!data.startDate) return daysCountEl.innerText = 'تاریخ ثبت نشده';
+    const start = new Date(data.startDate);
+    const now = new Date();
+    const diff = now - start;
+    if (diff < 0) return daysCountEl.innerText = 'تاریخ نامعتبر';
+    daysCountEl.innerText = (Math.floor(diff / (1000 * 60 * 60 * 24)) + 1) + ' روز';
+  }
+
+  // --- ویرایش پروفایل ---
+  function loadEditAvatar(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        data.avatar = evt.target.result;
+        document.getElementById('edit-avatar-preview').src = data.avatar;
+        document.getElementById('home-avatar-me').src = data.avatar;
+        document.getElementById('home-avatar-me').style.display = 'block';
+        saveData();
+        if (socket && data.roomCode) socket.emit('join-room', { roomCode: data.roomCode, profile: { name: data.name, avatar: data.avatar } });
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  function saveProfile() {
+    const newName = document.getElementById('edit-name-input').value.trim();
+    if (!newName) return alert('نام نمی‌تواند خالی باشد');
+    data.name = newName; saveData();
+    document.getElementById('home-name-me').innerText = data.name;
+    if (socket && data.roomCode) socket.emit('join-room', { roomCode: data.roomCode, profile: { name: data.name, avatar: data.avatar } });
+    alert('نام با موفقیت ویرایش شد.');
+  }
+
+  // --- امتیازها ---
+  function updateScoreUI() {
+    document.getElementById('score-me-txt').innerText = data.scores.me;
+    document.getElementById('bar-me').style.width = Math.min(100, data.scores.me) + '%';
+    document.getElementById('score-them-txt').innerText = data.scores.them;
+    document.getElementById('bar-them').style.width = Math.min(100, data.scores.them) + '%';
+    const giftList = document.getElementById('gift-list');
+    if (!data.gifts || data.gifts.length === 0) giftList.innerHTML = 'هنوز کادویی ثبت نشده.';
+    else giftList.innerHTML = data.gifts.map(g => `
+      <div class="gift-item">
+        ${g.img ? `<img src="${g.img}" style="width:45px;height:45px;border-radius:10px;object-fit:cover;">` : '🎁'}
+        <div><div style="color:white;">${g.title}</div><div style="font-size:10px;color:var(--muted);">${g.date}</div></div>
+      </div>`).join('');
+  }
+
+  function changeScore(amount) {
+    if (data.isLocked && amount > 0) return alert('بازی‌ها قفل هستند! ابتدا کادو ثبت کنید.');
+    data.scores.me = Math.max(0, data.scores.me + amount);
+    if (data.scores.me >= 100) data.isLocked = true;
+    pushUpdate({ scores: data.scores, isLocked: data.isLocked });
+    checkLockStatus(); saveData(); updateScoreUI();
+  }
+
+  function checkLockStatus() {
+    if (data.isLocked) {
+      document.getElementById('locked-msg').style.display = 'block';
+      document.getElementById('gift-form').style.display = 'block';
+    } else {
+      document.getElementById('locked-msg').style.display = 'none';
+      document.getElementById('gift-form').style.display = 'none';
+    }
+  }
+
+  let tempGiftImg = null;
+  function previewGiftImg(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        tempGiftImg = evt.target.result;
+        document.getElementById('gift-preview').innerHTML = `<img src="${tempGiftImg}" style="width:70px;height:70px;border-radius:10px;object-fit:cover;">`;
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  function submitGift() {
+    const title = document.getElementById('gift-title').value.trim();
+    const date = document.getElementById('gift-date').value;
+    if (!title || !date) return alert('عنوان و تاریخ کادو رو وارد کن');
+    data.gifts.push({ title, date, img: tempGiftImg });
+    data.scores = { me: 0, them: 0 }; data.isLocked = false;
+    document.getElementById('gift-title').value = '';
+    document.getElementById('gift-date').value = '';
+    document.getElementById('gift-preview').innerHTML = '';
+    tempGiftImg = null;
+    pushUpdate({ gifts: data.gifts, scores: data.scores, isLocked: data.isLocked });
+    saveData(); updateScoreUI(); checkLockStatus();
+    alert('کادو ثبت شد و بازی‌ها باز شدند!');
+  }
+
+  function checkLockAndPlay(modalId) {
+    if (data.isLocked) {
+      alert('بازی‌ها قفل هستند! اول کادو ثبت کنید.');
+      nav('scores', document.querySelectorAll('.nav-item')[1]);
+    } else openModal(modalId);
+  }
+
+  // --- تقویم ---
+  function addEvent() {
+    const title = document.getElementById('event-title').value.trim();
+    const date = document.getElementById('event-date').value;
+    if (!title || !date) return alert('عنوان و تاریخ رو وارد کن');
+    data.events.push({ title, date });
+    document.getElementById('event-title').value = '';
+    document.getElementById('event-date').value = '';
+    pushUpdate({ events: data.events });
+    saveData(); renderEvents();
+    alert('مناسبت ذخیره شد.');
+  }
+
+  function renderEvents() {
+    const list = document.getElementById('events-list');
+    if (!data.events || data.events.length === 0) {
+      list.innerHTML = '<p style="color:var(--muted); font-size:13px;">مناسبت خاصی ثبت نشده.</p>';
+      return;
+    }
+    list.innerHTML = data.events.map(e => `<div class="calendar-item"><span>${e.title}</span><span style="color:var(--secondary); direction:ltr;">${e.date}</span></div>`).join('');
+  }
+
+  function checkNotifications() {
+    if (!data.events) return;
+    const today = new Date().toISOString().split('T')[0];
+    const todayEvents = data.events.filter(e => e.date === today);
+    if (todayEvents.length > 0) {
+      document.getElementById('notification-area').classList.remove('hidden');
+      document.getElementById('notification-text').innerText = `امروز مناسبت دارید: ${todayEvents.map(e => e.title).join(' و ')}`;
+    } else {
+      document.getElementById('notification-area').classList.add('hidden');
+    }
+  }
+
+  // --- خاطرات ---
+  let tempMemoryMedia = null;
+  let tempMemoryType = null;
+
+  function previewMemory(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      tempMemoryMedia = evt.target.result;
+      tempMemoryType = file.type;
+      document.getElementById('memory-preview').innerHTML =
+        tempMemoryType.includes('image')
+          ? `<img src="${tempMemoryMedia}" style="width:80px;height:80px;object-fit:cover;border-radius:10px;">`
+          : `<video src="${tempMemoryMedia}" style="width:80px;height:80px;object-fit:cover;border-radius:10px;"></video>`;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function saveMemory() {
+    const caption = document.getElementById('memory-caption').value.trim();
+    if (!caption && !tempMemoryMedia) return alert('حداقل یه متن یا عکس/فیلم انتخاب کن');
+    data.memories.unshift({ caption: caption || 'بدون عنوان', src: tempMemoryMedia, type: tempMemoryType });
+    document.getElementById('memory-caption').value = '';
+    document.getElementById('memory-preview').innerHTML = '';
+    tempMemoryMedia = null; tempMemoryType = null;
+    pushUpdate({ memories: data.memories });
+    saveData(); renderMemories();
+    alert('خاطره ثبت شد.');
+  }
+
+  function renderMemories() {
+    const grid = document.getElementById('memory-grid');
+    if (!data.memories || data.memories.length === 0) {
+      grid.innerHTML = '<p style="color:var(--muted); font-size:13px; grid-column: span 2; text-align:center;">هنوز خاطره‌ای ثبت نشده.</p>';
+      return;
+    }
+    grid.innerHTML = data.memories.map(m => `
+      <div class="memory-card">
+        ${m.src ? (m.type.includes('image') ? `<img src="${m.src}" class="memory-media">` : `<video src="${m.src}" class="memory-media" controls></video>`) : ''}
+        <div class="memory-text">${m.caption}</div>
+      </div>`).join('');
+  }
+
+  // --- آنلاین ---
+  function switchOnlineTab(tab, el) {
+    document.querySelectorAll('.online-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('online-music').classList.add('hidden');
+    document.getElementById('online-movie').classList.add('hidden');
+    document.getElementById('online-' + tab).classList.remove('hidden');
+  }
+
+  function playMedia(type) {
+    const url = document.getElementById(type + '-url').value.trim();
+    if (!url) return alert('لینک رو وارد کنید');
+    if (type === 'music') document.getElementById('music-player').innerHTML = `<audio src="${url}" controls autoplay style="width:100%;"></audio>`;
+    else document.getElementById('movie-player').innerHTML = `<video src="${url}" controls autoplay style="width:100%;border-radius:10px;"></video>`;
+  }
+
+  function playLocalMedia(e, type) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    if (type === 'music') document.getElementById('music-player').innerHTML = `<audio src="${url}" controls autoplay style="width:100%;"></audio>`;
+    else document.getElementById('movie-player').innerHTML = `<video src="${url}" controls autoplay style="width:100%;border-radius:10px;"></video>`;
+  }
+
+  // --- چت‌ها ---
+  function sendGameChat(game) {
+    const input = document.getElementById(game + '-input');
+    if (!input || !input.value.trim()) return;
+    const msg = { text: input.value.trim(), sender: mySocketId || 'me' };
+    input.value = '';
+    if (socket && data.roomCode) {
+      socket.emit('send-message', { roomCode: data.roomCode, chatType: game, message: msg });
+    } else {
+      if (!roomState.chats[game]) roomState.chats[game] = [];
+      roomState.chats[game].push(msg);
+      if (game === 'online') renderOnlineChat(); else renderChat(game);
+    }
+  }
+
+  function sendMedia(game) {
+    const fileInput = document.getElementById(game + '-file');
+    const file = fileInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const msg = { media: e.target.result, type: file.type, sender: mySocketId || 'me' };
+      if (socket && data.roomCode) {
+        socket.emit('send-message', { roomCode: data.roomCode, chatType: game, message: msg });
+      } else {
+        if (!roomState.chats[game]) roomState.chats[game] = [];
+        roomState.chats[game].push(msg);
+        if (game === 'online') renderOnlineChat(); else renderChat(game);
+      }
+    };
+    reader.readAsDataURL(file);
+    fileInput.value = '';
+  }
+
+  function renderChat(game) {
+    const box = document.getElementById(game + '-chat');
+    if (!box) return;
+    const messages = (roomState.chats && roomState.chats[game]) || [];
+    box.innerHTML = messages.map(m => {
+      let content = m.text || '';
+      if (m.media) {
+        if (m.type.includes('image')) content = `<img src="${m.media}" style="max-width:100%;border-radius:10px;">`;
+        else if (m.type.includes('video')) content = `<video src="${m.media}" controls style="max-width:100%;border-radius:10px;"></video>`;
+      }
+      return `<div class="msg ${m.sender === mySocketId ? 'me' : 'them'}">${content}</div>`;
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function renderOnlineChat() { renderChat('online'); }
+
+  // --- بازی‌ها ---
+  const challenges = ["سوال چالشی: بزرگترین ترستون توی رابطه چیه؟", "بازی الفبا: هر کس باید با حرف آخر کلمه قبلی یه کلمه بگه.", "چالش اینستاگرامی: یه عکس فان از خودتون بگیرید.", "۱۰ دقیقه بدون گوشی فقط به هم نگاه کنید.", "یه آهنگ قدیمی که یادآور خاطراتتونه رو گوش بدید.", "چالش +۱۸: یه جای بدنت رو که دوست داری طرف مقابل ببوسه رو بگو.", "یه نقاشی از احساس امروزتون بکشید.", "به هم بگید اگه یه ابرقدرت داشتید چیکار می‌کردید.", "برای هم یه نامه عاشقانه بنویسید.", "چالش راز: یه راز کوچیک که تا حالا نگفتی رو بگو."];
+  const truths = ["اولین چیزی که درباره من به ذهنت رسید چی بود؟", "یه راز که تا حالا بهم نگفتی چیه؟", "بزرگترین ترست توی رابطه چیه؟", "کدوم اخلاق من رو بیشتر دوست داری؟", "آخرین بار کِی بهم فکر کردی و لبخند زدی؟"];
+  const dares = ["یه پیام صوتی بفرست و یه آهنگ عاشقانه بخون.", "به مدت ۱ دقیقه با لهجه غلیظ حرف بزن.", "۱۰ بار بنویس دوستت دارم و بفرست.", "یه عکس خنده‌دار از خودت بگیر و بفرست.", "به پارتنرت بگو ۳ تا از ویژگی‌های خوبش چیه."];
+
+  function loadDailyChallenge() {
+    document.getElementById('daily-challenge-text').innerText = challenges[new Date().getDate() % challenges.length];
+  }
+
+  function updateTurnUI() {
+    const isMyTurn = data.turn === 'me';
+    const tdTurnEl = document.getElementById('td-turn');
+    const chTurnEl = document.getElementById('ch-turn');
+    if (tdTurnEl) tdTurnEl.innerText = isMyTurn ? 'نوبت توست! انتخاب کن.' : 'نوبت پارتنرته. منتظر بمان...';
+    if (chTurnEl) chTurnEl.innerText = isMyTurn ? 'نوبت توست! چالش رو ببین.' : 'نوبت پارتنرته.';
+    const tdActions = document.getElementById('td-actions');
+    const tdVerify = document.getElementById('td-verify');
+    const chNextBtn = document.getElementById('ch-next-btn');
+    const chVerify = document.getElementById('ch-verify');
+    if (isMyTurn) {
+      if (tdActions) tdActions.classList.remove('hidden');
+      if (tdVerify) tdVerify.classList.add('hidden');
+      if (chNextBtn) chNextBtn.classList.remove('hidden');
+      if (chVerify) chVerify.classList.add('hidden');
+    } else {
+      if (tdActions) tdActions.classList.add('hidden');
+      if (data.currentTD && tdVerify) tdVerify.classList.remove('hidden');
+      if (chNextBtn) chNextBtn.classList.add('hidden');
+      if (data.currentChallenge && chVerify) chVerify.classList.remove('hidden');
+    }
+  }
+
+  function randomChallenge() {
+    data.currentChallenge = challenges[Math.floor(Math.random() * challenges.length)];
+    data.turn = 'them';
+    document.getElementById('challenge-box').innerText = data.currentChallenge;
+    pushUpdate({ currentChallenge: data.currentChallenge, turn: data.turn });
+    saveData(); updateTurnUI();
+  }
+
+  function verifyCh() {
+    changeScore(5); data.currentChallenge = null; data.turn = 'me';
+    document.getElementById('challenge-box').innerText = 'تایید شد! (+۵ امتیاز)';
+    pushUpdate({ currentChallenge: null, turn: 'me' });
+    saveData(); updateTurnUI();
+  }
+
+  function rejectCh() {
+    changeScore(-5); data.currentChallenge = null; data.turn = 'me';
+    document.getElementById('challenge-box').innerText = 'رد شد! (-۵ امتیاز)';
+    pushUpdate({ currentChallenge: null, turn: 'me' });
+    saveData(); updateTurnUI();
+  }
+
+  function getTD(type) {
+    data.tdType = type;
+    data.currentTD = type === 'truth' ? truths[Math.floor(Math.random() * truths.length)] : dares[Math.floor(Math.random() * dares.length)];
+    data.turn = 'them';
+    document.getElementById('td-text').innerHTML = `<span style="color:${type === 'truth' ? 'var(--primary)' : 'var(--secondary)'};">${type === 'truth' ? 'حقیقت' : 'جرات'}:</span><br>${data.currentTD}`;
+    pushUpdate({ currentTD: data.currentTD, turn: data.turn, tdType: type });
+    saveData(); updateTurnUI();
+  }
+
+  function verifyTD() {
+    changeScore(5); data.currentTD = null; data.turn = 'me';
+    document.getElementById('td-text').innerHTML = 'تایید شد! (+۵ امتیاز)';
+    pushUpdate({ currentTD: null, turn: 'me' });
+    saveData(); updateTurnUI();
+  }
+
+  function rejectTD() {
+    changeScore(-5); data.currentTD = null; data.turn = 'me';
+    document.getElementById('td-text').innerHTML = 'رد شد! (-۵ امتیاز)';
+    pushUpdate({ currentTD: null, turn: 'me' });
+    saveData(); updateTurnUI();
+  }
+
+  function openModal(id) {
+    document.getElementById(id).classList.add('active');
+    if (id === 'modal-td' || id === 'modal-challenge') updateTurnUI();
+    if (id === 'modal-snake') resetSnakeBoard();
+    if (id === 'modal-ludo') resetLudo();
+    if (id === 'modal-ttt') resetTTT();
+  }
+
+  function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+  // سنگ کاغذ قیچی
+  function playRPS(myChoice, el) {
+    if (data.isLocked) return alert('بازی قفل است.');
+    document.querySelectorAll('.rps-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    const botChoice = ['rock', 'paper', 'scissors'][Math.floor(Math.random() * 3)];
+    let res = '';
+    if (myChoice === botChoice) res = 'مساوی!';
+    else if ((myChoice === 'rock' && botChoice === 'scissors') || (myChoice === 'paper' && botChoice === 'rock') || (myChoice === 'scissors' && botChoice === 'paper')) { res = 'بردی! (+۲)'; changeScore(2); }
+    else { res = 'باختی! (-۲)'; changeScore(-2); }
+    document.getElementById('rps-result').innerHTML = `<div>حریف: ${botChoice === 'rock' ? '✊' : botChoice === 'paper' ? '✋' : '✌️'}</div><div style="color:var(--secondary);">${res}</div>`;
+  }
+
+  // دوز
+  let tttBoard = ['', '', '', '', '', '', '', '', ''];
+  let tttPlayer = 'X'; let tttActive = true;
+  function resetTTT() {
+    tttBoard = ['', '', '', '', '', '', '', '', ''];
+    tttPlayer = 'X'; tttActive = true;
+    const resEl = document.getElementById('ttt-result'); if (resEl) resEl.innerText = '';
+    const boardEl = document.getElementById('ttt-board'); if (!boardEl) return;
+    boardEl.innerHTML = '';
+    for (let i = 0; i < 9; i++) {
+      const c = document.createElement('div'); c.className = 'ttt-cell'; c.onclick = () => playTTT(i, c); boardEl.appendChild(c);
+    }
+  }
+  function playTTT(index, cell) {
+    if (!tttActive || tttBoard[index] !== '') return;
+    tttBoard[index] = tttPlayer; cell.innerText = tttPlayer;
+    cell.style.color = tttPlayer === 'X' ? 'var(--primary)' : 'var(--secondary)';
+    const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    for (let p of wins) {
+      if (tttBoard[p[0]] && tttBoard[p[0]] === tttBoard[p[1]] && tttBoard[p[0]] === tttBoard[p[2]]) {
+        document.getElementById('ttt-result').innerText = tttBoard[p[0]] === 'X' ? 'تو بردی! (+۵)' : 'ربات برد! (-۲)';
+        if (tttBoard[p[0]] === 'X') changeScore(5); else changeScore(-2);
+        tttActive = false; return;
+      }
+    }
+    if (!tttBoard.includes('')) { document.getElementById('ttt-result').innerText = 'مساوی!'; tttActive = false; return; }
+    tttPlayer = tttPlayer === 'X' ? 'O' : 'X';
+    if (tttPlayer === 'O') setTimeout(() => {
+      if (!tttActive) return;
+      let empty = tttBoard.map((v, i) => v === '' ? i : null).filter(v => v !== null);
+      let r = empty[Math.floor(Math.random() * empty.length)];
+      playTTT(r, document.querySelectorAll('.ttt-cell')[r]);
+    }, 500);
+  }
+
+  // مار و پله
+  const snakeChallenges = [
+    { type: 'قلب', text: 'بوسه‌ای روی پیشانی پارتنرت بذار.', score: 2 },
+    { type: 'قلب', text: 'به مدت ۱۰ ثانیه دست‌هاتون رو بگیرید.', score: 2 },
+    { type: 'قلب', text: 'یه تعریف عاشقانه از پارتنرت بکن.', score: 2 },
+    { type: 'قلب', text: 'چشمات رو ببند و بذار پارتنرت یه جای بدنت رو ببوسه.', score: 3 },
+    { type: 'سوال', text: 'بهترین خاطره‌ات از بوسیدن پارتنرت چیه؟', score: 1 },
+    { type: 'سوال', text: 'دوست داری کجای بدنت رو ببوسن؟', score: 2 },
+    { type: 'سوال', text: 'چی باعث میشه دلت بخواد پارتنرت رو بغل کنی؟', score: 1 },
+    { type: 'مار', text: 'مار گزیدت! ۳ خونه برگرد عقب.', score: -3 },
+    { type: 'مار', text: 'روی مار رفتی! ۲ خونه برگرد عقب.', score: -2 },
+    { type: 'نردبان', text: 'نردبان! ۳ خونه برو جلو.', score: 3 }
+  ];
+
+  function resetSnakeBoard() {
+    data.snakePos = 0; renderSnakeBoard();
+    const msgEl = document.getElementById('snake-msg'); const diceEl = document.getElementById('snake-dice');
+    if (msgEl) msgEl.innerText = 'شروع بازی...'; if (diceEl) diceEl.innerText = '-';
+  }
+
+  function renderSnakeBoard() {
+    const board = document.getElementById('snake-board'); if (!board) return;
+    board.innerHTML = '';
+    for (let i = 30; i >= 1; i--) {
+      const c
