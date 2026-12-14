@@ -6,18 +6,19 @@ const cors = require('cors');
 const app = express();
 app.use(cors());
 app.use(express.static('public'));
+
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' } });
 
 const rooms = {};
 
-app.get('/', (req, res) => res.send('سرور هیچ فعال است ✅'));
+app.get('/health', (req, res) => res.send('ok'));
 
 io.on('connection', (socket) => {
   socket.on('join-room', ({ roomCode, profile }) => {
     socket.join(roomCode);
     if (!rooms[roomCode]) {
-      rooms[roomCode] = { members: [], profiles: {}, scores: { me: 0, them: 0 }, gifts: [], events: [], memories: [], chats: { main: [], online: [], rps: [], td: [], challenge: [] }, turn: 'me', isLocked: false, snakePos: 0 };
+      rooms[roomCode] = { members: [], profiles: {}, scores: { me: 0, them: 0 }, gifts: [], events: [], memories: [], chats: { rps: [], td: [], challenge: [], online: [] }, turn: 'me', isLocked: false, snakePos: 0 };
     }
     rooms[roomCode].members.push(socket.id);
     rooms[roomCode].profiles[socket.id] = profile;
