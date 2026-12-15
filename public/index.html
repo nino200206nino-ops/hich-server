@@ -205,62 +205,7 @@
           <button class="btn" style="width: 60px;" onclick="sendGameChat('online')">ارسال</button>
         </div>
       </div>
-    </div>    <div class="page" id="page-calendar">
-      <h2 class="text-center mt-4">تقویم و مناسبت‌ها</h2>
-      <div class="glass mt-4">
-        <h3 style="font-size: 14px; color: var(--muted); margin-bottom: 10px;">ثبت مناسبت جدید</h3>
-        <input type="text" id="event-title" class="input" placeholder="عنوان (مثلا: سالگرد)">
-        <input type="date" id="event-date" class="input" dir="ltr">
-        <button class="btn" onclick="addEvent()">ذخیره مناسبت</button>
-      </div>
-      <div class="glass">
-        <h3 style="font-size: 14px; color: var(--muted); margin-bottom: 10px;">مناسبت‌های شما</h3>
-        <div id="events-list"></div>
-      </div>
-    </div>
-
-    <div class="page" id="page-settings">
-      <h2 class="text-center mt-4">تنظیمات</h2>
-      <div class="glass mt-4">
-        <h3 style="font-size: 14px; color: var(--muted); margin-bottom: 10px;">پروفایل شما</h3>
-        <div class="flex" style="margin-bottom: 15px;">
-          <div style="text-align: center;">
-            <label for="edit-avatar-input" style="cursor:pointer;">
-              <img id="edit-avatar-preview" class="avatar" style="width: 60px; height: 60px;" src="">
-              <p style="font-size: 10px; color: var(--primary); margin-top: 5px;">تغییر عکس</p>
-            </label>
-            <input type="file" id="edit-avatar-input" accept="image/*" style="display:none;" onchange="loadEditAvatar(event)">
-          </div>
-          <div style="flex: 1; margin-right: 15px;">
-            <input type="text" id="edit-name-input" class="input" style="text-align:right;" placeholder="نام جدید">
-            <button class="btn" style="padding: 8px;" onclick="saveProfile()">ذخیره نام</button>
-          </div>
-        </div>
-        <p style="font-size: 12px; color: var(--muted); text-align: center;">کد اتاق: <span id="setting-code" style="color: var(--secondary); direction: ltr; display: inline-block;">------</span></p>
-      </div>
-
-      <div class="glass mt-4">
-        <h3 style="font-size: 14px; color: var(--muted); margin-bottom: 10px;">تاریخ شروع رابطه</h3>
-        <input type="date" id="start-date-input" class="input" dir="ltr">
-        <button class="btn" onclick="saveStartDate()">ذخیره تاریخ</button>
-      </div>
-
-      <div class="glass">
-        <button class="btn outline" onclick="logout()">قطع اتصال (اطلاعات می‌مونه)</button>
-        <button class="btn danger mt-2" onclick="deleteAll()">حذف کامل اطلاعات</button>
-      </div>
-    </div>
-
-    <div class="nav">
-      <div class="nav-item active" onclick="nav('home', this)"><span class="nav-icon">🏠</span>خانه</div>
-      <div class="nav-item" onclick="nav('scores', this)"><span class="nav-icon">⭐</span>امتیاز</div>
-      <div class="nav-item" onclick="nav('games', this)"><span class="nav-icon">🎮</span>بازی</div>
-      <div class="nav-item" onclick="nav('memories', this)"><span class="nav-icon">📸</span>خاطرات</div>
-      <div class="nav-item" onclick="nav('online', this)"><span class="nav-icon">🌐</span>آنلاین</div>
-      <div class="nav-item" onclick="nav('calendar', this)"><span class="nav-icon">📅</span>تقویم</div>
-      <div class="nav-item" onclick="nav('settings', this)"><span class="nav-icon">⚙️</span>تنظیمات</div>
-    </div>
-  </div>  <div class="modal" id="modal-rps">
+    </div>  <div class="modal" id="modal-rps">
     <div class="modal-content">
       <div class="close-btn" onclick="closeModal('modal-rps')">✕</div>
       <h3 style="color: var(--primary);">سنگ، کاغذ، قیچی</h3>
